@@ -4,7 +4,7 @@
 
 # 조재영 · 백엔드 개발자
 
-Java와 Spring Boot로 백엔드를 개발합니다. SW마에스트로 17기에서 3인 팀을 이끌며 집중 타이머 cattus의 서버와 모바일 앱을 만들었습니다.
+Java와 Spring Boot로 백엔드를 개발합니다. SW마에스트로 17기에서 3인 팀을 이끌며 집중 타이머 집중할고양의 서버와 모바일 앱을 만들었습니다.
 
 <div align="center">
   <a href="mailto:whwodud0303@naver.com"><img src="https://img.shields.io/badge/whwodud0303@naver.com-03C75A?style=flat-square&logo=naver&logoColor=white" alt="email" /></a>
@@ -18,7 +18,7 @@ Java와 Spring Boot로 백엔드를 개발합니다. SW마에스트로 17기에�
 
 ## 주요 프로젝트
 
-### cattus · 집중 타이머와 실시간 소셜 공간
+### 집중할고양 · 집중 타이머와 실시간 소셜 공간
 
 같은 섬에서도 접속한 서버가 다르면 다른 사용자의 이동이 화면에 빠졌습니다. 로컬에서 사용자 10명을 서버 두 대에 나눠 접속시킨 뒤 이동 명령 90건을 보냈습니다. 받아야 할 메시지 900건 중 450건만 도착했습니다.
 
