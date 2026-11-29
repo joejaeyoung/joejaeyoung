@@ -4,7 +4,7 @@
 
 # 조재영 · 백엔드 개발자
 
-Java와 Spring Boot로 실시간 서비스와 비동기 작업을 개발합니다. SW마에스트로 17기에서는 3인 팀의 팀장으로 집중 시간 기록 앱의 서버와 앱을 개발했습니다. 서버 코드를 바꿀 때는 사용자에게 보이는 결과뿐 아니라 잠금과 예외 처리도 테스트로 확인합니다.
+Java와 Spring Boot로 백엔드를 개발합니다. SW마에스트로 17기에서 3인 팀을 이끌며 집중 타이머 cattus의 서버와 모바일 앱을 만들었습니다.
 
 <div align="center">
   <a href="mailto:whwodud0303@naver.com"><img src="https://img.shields.io/badge/whwodud0303@naver.com-03C75A?style=flat-square&logo=naver&logoColor=white" alt="email" /></a>
@@ -20,15 +20,19 @@ Java와 Spring Boot로 실시간 서비스와 비동기 작업을 개발합니�
 
 ### cattus · 집중 타이머와 실시간 소셜 공간
 
-같은 섬에 있는 사용자도 서로 다른 서버에 연결되면 상대방의 이동을 놓쳤습니다. 섬마다 이동 상태를 갱신할 서버를 하나로 정하고, 다른 서버에서 받은 이동 명령은 Redis Pub/Sub로 전달했습니다. 로컬에서 사용자 10명을 서버 두 대에 나누고 이동 명령 90건을 보냈을 때, 수신한 메시지가 기대한 900건 중 450건에서 900건으로 늘었습니다. [서버·앱 코드](https://github.com/OneOrThree/phone)
+같은 섬에서도 접속한 서버가 다르면 다른 사용자의 이동이 화면에 빠졌습니다. 로컬에서 사용자 10명을 서버 두 대에 나눠 접속시킨 뒤 이동 명령 90건을 보냈습니다. 받아야 할 메시지 900건 중 450건만 도착했습니다.
+
+섬마다 서버 한 대가 이동을 처리하도록 바꾸고, 다른 서버로 들어온 명령은 Redis Pub/Sub로 그 서버에 전달했습니다. 같은 조건에서 900건을 모두 받았습니다. [서버·앱 코드](https://github.com/OneOrThree/phone)
 
 ### Coupon Rush · 선착순 쿠폰 발급
 
-쿠폰 중복·초과 발급을 막기 위해 DB 비관적 락, Redis, Redis와 Kafka를 조합한 방식까지 세 가지를 구현했습니다. Kafka 메시지 키를 쿠폰 ID로 정하자 한 쿠폰에 몰린 요청은 같은 파티션에 쌓였습니다. 쿠폰 30개에 요청을 분산한 단일 Mac 실험에서는 파티션과 소비자를 각각 1개에서 3개로 늘렸을 때 DB 저장 완료까지 걸린 시간의 p95가 29.30초에서 14.10초로 줄었습니다. [코드와 실험 기록](https://github.com/joejaeyoung/Project-coupon_rush)
+DB 비관적 락, Redis 단독, Redis와 Kafka 조합으로 선착순 쿠폰 발급을 각각 구현했습니다. Kafka에서는 쿠폰 ID를 메시지 키로 썼습니다. 한 쿠폰에 요청이 몰리면 모두 같은 파티션으로 가서 소비자를 늘려도 일을 나눌 수 없었습니다.
+
+Mac 한 대에서 쿠폰 30개에 요청을 나눠 보냈습니다. 파티션과 소비자를 각각 1개에서 3개로 늘리자 요청부터 DB 저장까지 걸린 시간의 95번째 백분위수(p95)가 29.30초에서 14.10초로 줄었습니다. [코드와 실험 기록](https://github.com/joejaeyoung/Project-coupon_rush)
 
 ### 아이 발자국 · 어린이 통학차량 승하차 알림
 
-팀장으로 인증, WebSocket, 배포 자동화와 기관용 웹을 맡았습니다. 배포한 웹이 사용자 기기의 `localhost`로 요청을 보내는 문제를 추적해, CI에서 정적 웹을 빌드할 때 API 주소를 주입하도록 수정했습니다. [프로젝트 저장소](https://github.com/rabbit-snake)
+팀장으로 인증, WebSocket 연결, 배포 자동화와 기관용 웹을 맡았습니다. 배포 후 기관용 웹에서 API를 호출하면 브라우저가 사용자 기기의 `localhost`로 요청을 보냈습니다. 정적 웹을 빌드할 때 배포 환경의 API 주소를 넣도록 CI 설정을 고쳤습니다. [프로젝트 저장소](https://github.com/rabbit-snake)
 
 ## 다른 프로젝트
 
@@ -39,7 +43,7 @@ Java와 Spring Boot로 실시간 서비스와 비동기 작업을 개발합니�
 | [CompatPC](https://github.com/joejaeyoung/CompatPC) | CPU 소켓과 폼팩터 호환성을 비트마스크로 검사하고 충돌 원인과 권장 조치를 표시했습니다. |
 | [42stat](https://github.com/42srr/STAT_Server) | 42 API 수집기의 OAuth 인증과 페이지네이션을 구현했습니다. |
 
-## 🛠 쓰는 것
+## 기술 스택
 
 **Backend**
 
@@ -55,15 +59,15 @@ Java와 Spring Boot로 실시간 서비스와 비동기 작업을 개발합니�
 
 <br />
 
-## 🤖 AI를 어떻게 쓰나
+## AI를 활용한 개발과 코드 검증
 
-코드 초안과 1차 리뷰에는 AI를 씁니다. 조회 계층 47곳을 옮길 때는 기존 테스트가 놓치는 동작을 확인하려고 잠금과 예외 처리를 일부러 바꿨습니다. 이후 테스트 9개를 추가해 잠금·예외·삭제 필터 변경을 검출했습니다.
+코드 초안과 첫 리뷰에 AI를 씁니다. 조회 코드 47곳을 한 계층으로 모으면서 잠금을 빼거나 예외를 바꿔 봤습니다. 기존 테스트는 그대로 통과했습니다. 테스트 9개를 추가한 뒤에는 잠금 누락, 예외 변경, 삭제 필터 누락을 포함한 변경 6건을 모두 잡았습니다.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/joejaeyoung/joejaeyoung/main/ai-usage.svg" alt="AI pair usage" width="860" />
 </div>
 
-<sub>최근 30일 롤링 집계이고, 각 블록에 전체 기간 누적도 함께 적었습니다. 매일 아침 8시에 로컬 launchd가 다시 돌려 갱신합니다. 집계는 <a href="gen_ai_usage.py"><code>gen_ai_usage.py</code></a>, 갱신은 <a href="update-ai-usage.sh"><code>update-ai-usage.sh</code></a>에 있습니다. 비용은 공개 API 단가로 환산한 추정치입니다.</sub>
+<sub>그래프에는 최근 30일 사용량과 전체 누적 사용량을 표시합니다. 매일 오전 8시에 갱신합니다. 집계는 <a href="gen_ai_usage.py"><code>gen_ai_usage.py</code></a>, 갱신은 <a href="update-ai-usage.sh"><code>update-ai-usage.sh</code></a>에 있습니다. 비용은 공개 API 단가로 환산한 추정치입니다.</sub>
 
 <br />
 
