@@ -85,6 +85,16 @@ AI가 코드를 작성하고 검증하는 환경을 규칙, 도구, 권한, 피�
 
 <br />
 
+### 토큰 사용량
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/joejaeyoung/joejaeyoung/main/ai-usage.svg" alt="AI pair usage" width="860" />
+</div>
+
+<sub>그래프에는 최근 30일 사용량과 전체 누적 사용량을 표시합니다. 매일 오전 8시에 갱신합니다. 집계는 <a href="gen_ai_usage.py"><code>gen_ai_usage.py</code></a>, 갱신은 <a href="update-ai-usage.sh"><code>update-ai-usage.sh</code></a>에 있습니다. 비용은 공개 API 단가로 환산한 추정치입니다.</sub>
+
+<br />
+
 ## 📈 활동
 
 <div align="center">
